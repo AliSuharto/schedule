@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: schedule_postgres
+    environment:
+      POSTGRES_DB: schedule_db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - schedule_network
+
+  adminer:
+    image: adminer
+    container_name: schedule_adminer
+    ports:
+      - "8080:8080"
+    networks:
+      - schedule_network
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
+
+networks:
+  schedule_network:
+    driver: bridge
