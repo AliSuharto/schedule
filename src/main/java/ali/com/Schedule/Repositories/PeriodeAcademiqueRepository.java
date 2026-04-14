@@ -11,7 +11,9 @@ import java.util.Optional;
 @Repository
 public interface PeriodeAcademiqueRepository extends JpaRepository<PeriodeAcademique, Long> {
 
-    boolean existsByNom(String nom);
+    // Unicité par nom (insensible à la casse)
+    Optional<PeriodeAcademique> findByNomIgnoreCase(String nom);
 
-    Optional<PeriodeAcademique> findByNom(String nom);
+    // Vérifie unicité sauf lui-même (pour update)
+    boolean existsByNomIgnoreCaseAndIdNot(String nom, Long id);
 }

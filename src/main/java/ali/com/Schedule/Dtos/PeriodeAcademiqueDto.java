@@ -15,6 +15,4 @@ public class PeriodeAcademiqueDto {
     private String nom;
     private LocalDate dateDebut;
     private LocalDate dateFin;
-    private Integer nombreJourOuvrable;
-    private Integer nombreJourFeriee;
 }
